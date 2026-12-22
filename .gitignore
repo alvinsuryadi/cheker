@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.buildozer/
+bin/
+wa_bridge/node_modules/
+wa_bridge/auth_info/
+*.db
+hasil_pemeriksaan.csv
+hasil_pemeriksaan.xlsx
+deleted_links.csv
+valid_links.txt

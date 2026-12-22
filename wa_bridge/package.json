@@ -1,0 +1,15 @@
+{
+  "name": "wa-link-checker-bridge",
+  "version": "0.2.0",
+  "description": "Local WhatsApp Web bridge using Baileys to verify group invite links and member counts",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.16",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
