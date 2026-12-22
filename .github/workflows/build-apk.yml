@@ -8,6 +8,8 @@ on:
 jobs:
   build-apk:
     runs-on: ubuntu-22.04
+    env:
+      PYTHONUNBUFFERED: "1"
 
     steps:
       - name: Checkout repository
@@ -37,9 +39,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .buildozer
-          key: buildozer-v4-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-v5-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
           restore-keys: |
-            buildozer-v4-${{ runner.os }}-
+            buildozer-v5-${{ runner.os }}-
 
       - name: Install Buildozer (master), Cython, and p4a deps
         run: |
@@ -47,7 +49,7 @@ jobs:
           pip install git+https://github.com/kivy/buildozer.git@master cython==0.29.36 \
             setuptools wheel appdirs colorama jinja2 sh packaging toml build
 
-      - name: Pre-install Android SDK tools & build-tools 34.0.0
+      - name: Configure Android SDK (build-tools 34.0.0) and NDK 25b
         run: |
           set +o pipefail
           SDK_DIR="/home/runner/.buildozer/android/platform/android-sdk"
@@ -55,6 +57,7 @@ jobs:
           ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest "$SDK_DIR/tools"
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-33" "build-tools;34.0.0"
           grep -q "android.skip_update" buildozer.spec || echo "android.skip_update = True" >> buildozer.spec
+          grep -q "android.ndk =" buildozer.spec || echo "android.ndk = 25b" >> buildozer.spec
 
       - name: Build Debug APK
         run: |
