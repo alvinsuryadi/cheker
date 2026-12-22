@@ -56,7 +56,7 @@ jobs:
           mkdir -p "$SDK_DIR"
           ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest "$SDK_DIR/tools"
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
-          python -c 'from pathlib import Path; p=Path("buildozer.spec"); s=p.read_text(); s=s.replace("android.api = 33","android.api = 34",1).replace("[app]\n","[app]\nandroid.ndk = 25b\nandroid.skip_update = True\n",1); p.write_text(s)'
+          python -c 'from pathlib import Path; p=Path("buildozer.spec"); s=p.read_text(); s=s.replace("android.api = 33","android.api = 34",1).replace("requirements = python3,kivy,requests,urllib3,chardet,idna,certifi","requirements = python3,kivy,requests==2.31.0,urllib3==2.0.7,charset-normalizer==2.1.1,idna==3.6,certifi",1).replace("[app]\n","[app]\nandroid.ndk = 25b\nandroid.skip_update = True\n",1); p.write_text(s)'
 
       - name: Build Debug APK
         run: |
