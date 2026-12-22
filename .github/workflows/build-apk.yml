@@ -36,14 +36,21 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .buildozer
-          key: buildozer-v2-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-v3-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
           restore-keys: |
-            buildozer-v2-${{ runner.os }}-
+            buildozer-v3-${{ runner.os }}-
 
       - name: Install Buildozer (master) and Cython
         run: |
           python -m pip install --upgrade pip
           pip install git+https://github.com/kivy/buildozer.git@master cython==0.29.36
+
+      - name: Pre-install Android build-tools 34.0.0
+        run: |
+          set +o pipefail
+          mkdir -p /home/runner/.buildozer/android/platform/android-sdk
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/home/runner/.buildozer/android/platform/android-sdk "platform-tools" "platforms;android-33" "build-tools;34.0.0"
+          ls -la /home/runner/.buildozer/android/platform/android-sdk/build-tools
 
       - name: Build Debug APK
         run: |
